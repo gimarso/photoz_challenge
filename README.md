@@ -1,3 +1,15 @@
+# Photo-Z Challenge · Marrakesh
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/c6e57d5eec5edca6cd8b730b0c9c32e0a092823d/Marrakesh.ipynb)
+
+**Sign in with Google → Runtime → Run all → upload the downloaded CSV on the class page.**
+
+The [workshop notebook](Marrakesh.ipynb) combines steps 1–4 on CPU. It downloads the IAA data to the runtime automatically. Save a copy in Drive to keep your changes. To try another model, edit **Step 2** and rerun from there. Use your team's name and PIN on the class page. Only the last valid submission counts.
+
+If the IAA download fails, upload the instructor's `photoz_challenge_data.zip` in Colab's Files panel and rerun. For this session, use the live leaderboard shown by the instructor. The results below are historical examples.
+
+---
+
 # Photo-Z Challenge: Environment Setup and Execution Guide
 
 <img src="spectra.png"  width="500"/>
