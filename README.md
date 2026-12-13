@@ -1,6 +1,6 @@
 # Photo-Z Challenge · Marrakesh
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/c6e57d5eec5edca6cd8b730b0c9c32e0a092823d/Marrakesh.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/21b9cf604fd78ceb26b6fd0273507705eefc2389/Marrakesh.ipynb)
 
 **Sign in with Google → Runtime → Run all → upload the downloaded CSV on the class page.**
 
