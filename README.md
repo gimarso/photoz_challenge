@@ -6,7 +6,7 @@
 2. **Step 4** · Paste the instructor’s class link, enter a six-digit team PIN and click **Submit predictions**.
 3. Check **Accepted** and your version. Reuse the same alias and PIN. Only the latest valid submission counts.
 
-Use **Download CSV** only as a backup. Select the file from Downloads on the class page under **Upload a CSV instead**. The live page refreshes every five seconds. GitHub may take longer.
+Keep one notebook tab open. Allow the automatic backup download. If Colab disconnects or the button does nothing, check the live standings, then use **Upload a CSV instead** on the class page with your latest CSV from Downloads. The live page refreshes every five seconds. GitHub may take longer.
 
 The [notebook](Marrakesh.ipynb) downloads the data automatically. If the IAA server is unavailable, upload the instructor's `photoz_challenge_data.zip` in Colab and rerun.
 
