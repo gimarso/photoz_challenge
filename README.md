@@ -1,14 +1,16 @@
-# Photo-Z Challenge · Marrakesh
+# 🌌 Photo-Z Challenge · Marrakesh
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/21b9cf604fd78ceb26b6fd0273507705eefc2389/Marrakesh.ipynb)
+[**🚀 Open in Google Colab**](https://colab.research.google.com/drive/1tjGLapbjM98dcKJGgYBUp2keROuDwLrC)   ·   [**🏆 Leaderboard and version history**](https://gimarso.github.io/photoz_challenge/)
 
-**Sign in with Google → Runtime → Run all → upload the downloaded CSV on the class page.**
+1. **Step 2** · Set `group_name` to your team alias. Choose **Runtime → Run all**.
+2. **Step 4** · Paste the instructor’s class link, enter a six-digit team PIN and click **Submit predictions**.
+3. Check **Accepted** and your version. Reuse the same alias and PIN. Only the latest valid submission counts.
 
-The [workshop notebook](Marrakesh.ipynb) combines steps 1–4 on CPU. It downloads the IAA data to the runtime automatically. Save a copy in Drive to keep your changes. To try another model, edit **Step 2** and rerun from there. Use your team's name and PIN on the class page. Only the last valid submission counts.
+Use **Download CSV** only as a backup. Select the file from Downloads on the class page under **Upload a CSV instead**. The live page refreshes every five seconds. GitHub may take longer.
 
-If the IAA download fails, upload the instructor's `photoz_challenge_data.zip` in Colab's Files panel and rerun. For this session, use the live leaderboard shown by the instructor. The results below are historical examples.
+The [notebook](Marrakesh.ipynb) downloads the data automatically. If the IAA server is unavailable, upload the instructor's `photoz_challenge_data.zip` in Colab and rerun.
 
----
+<details><summary>Original local installation guide and previous competition examples</summary>
 
 # Photo-Z Challenge: Environment Setup and Execution Guide
 
@@ -377,3 +379,5 @@ Get a glimpse of the action! ⚡ Below are some examples of how the competition 
 
 > [!NOTE]
 > 💡 **Please note:** The images above are **mockups** to show you the look and feel of the competition. Your actual results will appear here once the challenge kicks off! 🚀
+
+</details>
