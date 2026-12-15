@@ -16,9 +16,10 @@ footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
 <header><div><small>Marrakesh</small><h1>Photo-Z Challenge</h1></div>
 <a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
 <section id="classroom" hidden style="padding-bottom:32px">
+<p id="gate" role="status" style="font-size:20px;font-weight:650;color:#ffbf67">Checking submissions… You can explore, train and evaluate now.</p>
 <button id="copy" style="cursor:pointer;background:#68edf8;border:none;border-radius:8px;color:#001018;font:600 20px system-ui;padding:12px 20px">Copy class link</button>
 <a id="portal" hidden target="_blank" rel="noreferrer" style="margin-left:20px;font-size:19px">Upload a CSV ↗</a>
-<p id="help">Copy this link and open Colab once. Paste it in Submit. Reuse the same tab for each model.</p></section>
+<p id="help">Open Colab once. Reuse the same tab for each model.</p></section>
 <p style="margin:0 0 1.6rem"><a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/Marrakesh.ipynb" rel="noreferrer">Open the Python notebook ↗</a> &nbsp; · &nbsp; <a href="https://github.com/gimarso/photoz_challenge/tree/codex/marrakesh" rel="noreferrer">GitHub ↗</a></p>
 <main><nav><h2>Leaderboard</h2><span id="status">Connecting…</span></nav>
 <p>Lower loss wins. Up to three models per team. Official loss &lt; 0.30 unlocks extra data.</p>
@@ -62,12 +63,23 @@ async function sourceData(){
   try{
    const target=await resolveClass(location.href,d)
    const snapshot=await readLive(target)
-   live=target;el('portal').href=target.url;el('portal').hidden=false
+   live=target
    return [snapshot,true]
   }catch{}
  }
  if(lastGood && lastGood.some(row=>!d.rows.some(r=>r.team===row.team && r.model===row.model && r.version>=row.version)))throw Error()
  return [d,false]
+}
+function showGate(open){
+ if(!classroom)return
+ const gate=el('gate')
+ el('portal').hidden=!open
+ if(open)el('portal').href=live.url
+ else el('portal').removeAttribute('href')
+ gate.style.color=open?'#84eab6':'#ffbf67'
+ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Casablanca'}).format(new Date())
+ gate.textContent=open?'Submissions open · Copy the class link and paste it in Submit.':
+   (date<='2026-12-16'?'Practice mode · Your instructor opens submissions on Wednesday, 16 December.':'Submissions closed.')+' You can explore, train and evaluate.'
 }
 async function load(){
  if(loading || document.hidden)return
@@ -75,6 +87,7 @@ async function load(){
  try{
   const [data,direct]=await sourceData();
   if(data.event!=='Marrakesh'||!Array.isArray(data.rows))throw Error();
+  showGate(direct && data.accepting===true)
   lastGood=data.rows;
   const key=JSON.stringify(data.rows);
   if(previous!==key){
@@ -91,7 +104,7 @@ async function load(){
   }
   el('sync').textContent=direct?'Live classroom':'GitHub copy · new scores may take a moment.';
   el('status').textContent='Checked '+new Date().toLocaleTimeString();
- }catch{el('status').textContent='Reconnecting…';el('sync').textContent='Showing the last available scores.'}finally{loading=false}
+ }catch{showGate(false);el('status').textContent='Reconnecting…';el('sync').textContent='Showing the last available scores.'}finally{loading=false}
 }
 async function resolveClass(value,data){
  const match=/^https:\/\/gimarso\.github\.io\/photoz_challenge\/#class=([a-f0-9]{32})$/.exec(value.trim())
