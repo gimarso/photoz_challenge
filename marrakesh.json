@@ -18,6 +18,22 @@
       "color": "#ffae44"
     },
     {
+      "team": "Alpha",
+      "model": "ANNer",
+      "algorithm": "Neural network",
+      "bonus": 0.03018253,
+      "version": 1,
+      "loss": 0.44730355,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.44730355
+        }
+      ],
+      "unlocked": false,
+      "color": "#ffae44"
+    },
+    {
       "team": "Andromeda",
       "model": "GB",
       "algorithm": "Gradient boosting",
