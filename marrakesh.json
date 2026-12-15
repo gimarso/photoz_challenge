@@ -1,5 +1,18 @@
 {
   "event": "Marrakesh",
-  "rows": [],
+  "rows": [
+    {
+      "team": "Andromeda",
+      "version": 1,
+      "loss": 0.77710242,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.77710242
+        }
+      ],
+      "color": "#50d7ff"
+    }
+  ],
   "schema": 1
 }
