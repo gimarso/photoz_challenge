@@ -14,7 +14,7 @@ footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
 @media(max-width:660px){header{align-items:flex-start;flex-direction:column}summary{gap:10px}body{padding:5vw}#status{font-size:13px}}
 </style>
 <header><div><small>Marrakesh</small><h1>Photo-Z Challenge</h1></div>
-<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/c4f99ab85c7c01bdac26eeb1e26ab89cf2facb83/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
+<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ab7ee9afa92eaa62d4018760e448f03e981d9772/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
 <section id="classroom" hidden style="padding-bottom:32px">
 <button id="copy" style="cursor:pointer;background:#68edf8;border:none;border-radius:8px;color:#001018;font:600 20px system-ui;padding:12px 20px">Copy class link</button>
 <a id="portal" hidden target="_blank" rel="noreferrer" style="margin-left:20px;font-size:19px">Upload a CSV ↗</a>
@@ -28,18 +28,45 @@ footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
 const el=id=>document.getElementById(id), node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const score=x=>x>=10?x.toPrecision(4):x.toFixed(5);
 const source='https://raw.githubusercontent.com/gimarso/photoz_challenge/refs/heads/codex/marrakesh/marrakesh.json';
-let previous='',live=null,loading=false;
-async function sourceData(){
- if(live){
+let previous='',live=null,loading=false,checkedAPI=0,lastGood=null
+const classroom=/^#class=[a-f0-9]{32}$/.test(location.hash)
+async function readGitHub(fresh){
+ if(fresh && Date.now()-checkedAPI>60000){
+  checkedAPI=Date.now()
   try{
-   const r=await fetch(live.url+'standings',{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)});
-   const data=await r.json();
-   if(r.ok && data.room===live.identity)return [data,true]
+   const u='https://api.github.com/repos/gimarso/photoz_challenge/contents/marrakesh.json?ref=codex%2Fmarrakesh&r='+Date.now()
+   const r=await fetch(u,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(4000)})
+   if(r.ok){
+    const d=await r.json()
+    if(d.event==='Marrakesh'&&Array.isArray(d.rows))return d
+   }
   }catch{}
  }
- const res=await fetch(source+'?check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8500)});
- if(!res.ok)throw Error();
- return [await res.json(),false]
+ const res=await fetch(source+'?check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(7500)})
+ if(!res.ok)throw Error()
+ return res.json()
+}
+async function readLive(target){
+ const r=await fetch(target.url+'standings',{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4000)})
+ const d=await r.json()
+ if(!r.ok||d.room!==target.identity)throw Error()
+ return d
+}
+async function sourceData(){
+ if(live){
+  try{return [await readLive(live),true]}catch{live=null;el('portal').hidden=true}
+ }
+ const d=await readGitHub(true)
+ if(classroom && d.route){
+  try{
+   const target=await resolveClass(location.href,d)
+   const snapshot=await readLive(target)
+   live=target;el('portal').href=target.url;el('portal').hidden=false
+   return [snapshot,true]
+  }catch{}
+ }
+ if(lastGood && lastGood.some(row=>!d.rows.some(r=>r.team===row.team && r.model===row.model && r.version>=row.version)))throw Error()
+ return [d,false]
 }
 async function load(){
  if(loading || document.hidden)return
@@ -47,6 +74,7 @@ async function load(){
  try{
   const [data,direct]=await sourceData();
   if(data.event!=='Marrakesh'||!Array.isArray(data.rows))throw Error();
+  lastGood=data.rows;
   const key=JSON.stringify(data.rows);
   if(previous!==key){
    const list=el('rows'),open=new Set(Array.from(list.querySelectorAll('details[open]'),d=>d.dataset.name));
@@ -64,11 +92,9 @@ async function load(){
   el('status').textContent='Checked '+new Date().toLocaleTimeString();
  }catch{el('status').textContent='Reconnecting…';el('sync').textContent='Showing the last available scores.'}finally{loading=false}
 }
-async function resolveClass(value){
+async function resolveClass(value,data){
  const match=/^https:\/\/gimarso\.github\.io\/photoz_challenge\/#class=([a-f0-9]{32})$/.exec(value.trim())
  if(!match)return {url:value,identity:''}
- const r=await fetch('https://raw.githubusercontent.com/gimarso/photoz_challenge/refs/heads/codex/marrakesh/marrakesh.json?r='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)})
- const data=await r.json()
  if(!data.route)throw Error('Class unavailable. Check the link or download your CSV.')
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(match[1].match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
  const buf=Uint8Array.from(atob(data.route),x=>x.charCodeAt(0))
@@ -77,19 +103,15 @@ async function resolveClass(value){
  return {url,identity}
 }
 
-if(/^#class=[a-f0-9]{32}$/.test(location.hash)){
+if(classroom){
  el('classroom').hidden=false
  el('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);el('copy').textContent='Copied ✓'}
   catch{el('help').textContent='Copy the full address from your browser.'}
  }
- async function connect(){
-  try{live=await resolveClass(location.href);el('portal').href=live.url;el('portal').hidden=false}
-  catch{el('portal').hidden=true;live=null}finally{load()}
- }
- connect();setInterval(()=>{if(!document.hidden)connect()},45000)
-}else load()
-el('refresh').onclick=load
+}
+load()
+el('refresh').onclick=()=>{if(!loading){checkedAPI=0;load()}}
 document.addEventListener('visibilitychange',load)
 window.addEventListener('focus',load)
 setInterval(load,5000)

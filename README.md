@@ -1,6 +1,6 @@
 # 🌌 Photo-Z Challenge · Marrakesh
 
-[**🚀 Open Photo-Z Lab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/c4f99ab85c7c01bdac26eeb1e26ab89cf2facb83/PhotoZ_Guided.ipynb) · [**🏆 Leaderboard**](https://gimarso.github.io/photoz_challenge/)
+[**🚀 Open Photo-Z Lab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ab7ee9afa92eaa62d4018760e448f03e981d9772/PhotoZ_Guided.ipynb) · [**🏆 Leaderboard**](https://gimarso.github.io/photoz_challenge/)
 
 **Guided lab** · Use one Colab tab. Run the cell once. In Build, name your model and choose the photometry. Photometric errors are optional inputs. Defaults keep J-PAS fluxes as supplied, fill gaps with zero and scale broadband inputs by the training median and MAD. You can change these settings. All tree models accept the full training set. Above 25% training can be much slower and use more memory.
 
