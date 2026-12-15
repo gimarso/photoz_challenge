@@ -1,42 +1,5 @@
 {
   "event": "Marrakesh",
-  "rows": [
-    {
-      "team": "Andromeda",
-      "version": 1,
-      "loss": 0.77710242,
-      "history": [
-        {
-          "version": 1,
-          "loss": 0.77710242
-        }
-      ],
-      "color": "#50d7ff"
-    },
-    {
-      "team": "Adnromeda",
-      "version": 1,
-      "loss": 0.78869552,
-      "history": [
-        {
-          "version": 1,
-          "loss": 0.78869552
-        }
-      ],
-      "color": "#ffae44"
-    },
-    {
-      "team": "Adnromeda2",
-      "version": 1,
-      "loss": 0.78869552,
-      "history": [
-        {
-          "version": 1,
-          "loss": 0.78869552
-        }
-      ],
-      "color": "#dd8bff"
-    }
-  ],
-  "schema": 1
+  "rows": [],
+  "schema": 2
 }
