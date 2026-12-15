@@ -14,16 +14,17 @@ footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
 @media(max-width:660px){header{align-items:flex-start;flex-direction:column}summary{gap:10px}body{padding:5vw}#status{font-size:13px}}
 </style>
 <header><div><small>Marrakesh</small><h1>Photo-Z Challenge</h1></div>
-<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ab7ee9afa92eaa62d4018760e448f03e981d9772/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
+<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
 <section id="classroom" hidden style="padding-bottom:32px">
 <button id="copy" style="cursor:pointer;background:#68edf8;border:none;border-radius:8px;color:#001018;font:600 20px system-ui;padding:12px 20px">Copy class link</button>
 <a id="portal" hidden target="_blank" rel="noreferrer" style="margin-left:20px;font-size:19px">Upload a CSV ↗</a>
 <p id="help">Copy this link and open Colab once. Paste it in Submit. Reuse the same tab for each model.</p></section>
+<p style="margin:0 0 1.6rem"><a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/Marrakesh.ipynb" rel="noreferrer">Open the Python notebook ↗</a> &nbsp; · &nbsp; <a href="https://github.com/gimarso/photoz_challenge/tree/codex/marrakesh" rel="noreferrer">GitHub ↗</a></p>
 <main><nav><h2>Leaderboard</h2><span id="status">Connecting…</span></nav>
 <p>Lower loss wins. Up to three models per team. Official loss &lt; 0.30 unlocks extra data.</p>
 <p><button id="refresh" style="font:inherit;background:#111923;color:#68edf8;border:1px solid #405565;padding:8px 16px;border-radius:8px;cursor:pointer">Refresh now</button> <span id="sync"></span></p>
 <div id="rows" aria-live="polite"></div></main>
-<footer>Train in Colab. In Evaluate, choose a model and select Choose this run. Submit with the class link and team PIN. The latest accepted submission counts for each model.<p><a href="https://colab.research.google.com/drive/1tjGLapbjM98dcKJGgYBUp2keROuDwLrC">Advanced notebook ↗</a></p></footer>
+<footer>Train in Colab. In Evaluate, choose a model and select Choose this run. Submit with the class link and team PIN. The latest accepted submission counts for each model.</footer>
 <script>
 const el=id=>document.getElementById(id), node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const score=x=>x>=10?x.toPrecision(4):x.toFixed(5);

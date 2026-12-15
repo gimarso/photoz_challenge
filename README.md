@@ -1,6 +1,6 @@
 # 🌌 Photo-Z Challenge · Marrakesh
 
-[**🚀 Open Photo-Z Lab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ab7ee9afa92eaa62d4018760e448f03e981d9772/PhotoZ_Guided.ipynb) · [**🏆 Leaderboard**](https://gimarso.github.io/photoz_challenge/)
+[**🚀 Open Photo-Z Lab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/PhotoZ_Guided.ipynb) · [**🏆 Leaderboard**](https://gimarso.github.io/photoz_challenge/)
 
 **Guided lab** · Use one Colab tab. Run the cell once. In Build, name your model and choose the photometry. Photometric errors are optional inputs. Defaults keep J-PAS fluxes as supplied, fill gaps with zero and scale broadband inputs by the training median and MAD. You can change these settings. All tree models accept the full training set. Above 25% training can be much slower and use more memory.
 
@@ -8,15 +8,24 @@
 
 **Uncertainties** · The guided model predicts redshift. A separate calibration uses RMS residuals in 30 bins of predicted redshift on 7,000 reserved objects. The other 28,000 measure validation performance. The Gaussian NLL bonus applies separately to each blind population. It is independent of the data reward.
 
-**Advanced notebook** · [Open in Google Colab](https://colab.research.google.com/drive/1tjGLapbjM98dcKJGgYBUp2keROuDwLrC)   ·   [**🏆 Leaderboard and version history**](https://gimarso.github.io/photoz_challenge/)
+## 🐍 Python notebook
 
-1. **Step 2** · Set `group_name` to your team alias. Choose **Runtime → Run all**.
-2. **Step 4** · Paste the instructor’s class link, enter a six-digit team PIN and click **Submit predictions**.
-3. Check **Accepted** and your version. Reuse the same alias and PIN. Only the latest valid submission counts.
+[**Open the complete notebook in Colab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/Marrakesh.ipynb)
 
-Keep one notebook tab open. Allow the automatic backup download. If Colab disconnects or the button does nothing, check the live standings, then use **Upload a CSV instead** on the class page with your latest CSV from Downloads. The live page refreshes every five seconds. GitHub may take longer.
+Start with one tab and run the setup once. Train, compare and inspect models in Python. The last cell opens the interactive lab in the same runtime. Set **show_interface** to true and run that cell. Submissions start in preview mode. The class link and PIN are requested privately at submission time.
 
-The [notebook](Marrakesh.ipynb) downloads the data automatically. If the IAA server is unavailable, upload the instructor's `photoz_challenge_data.zip` in Colab and rerun.
+**Keep both experiments** · Change the model name before training with different settings. To replace a model, confirm the warning. With the same settings, training continues.
+
+### Individual steps
+
+1. [🔭 Explore](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/step_1_data_visualization.ipynb)
+2. [🧠 Build](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/step_2_train_model.ipynb)
+3. [📊 Evaluate](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/step_3_test_validation.ipynb)
+4. [🚀 Submit](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/step_4_submit_predictions.ipynb)
+
+For separate notebooks, use **save_to_drive** in each to carry trained models from Build to Evaluate and Submit. Close the previous runtime before continuing. The complete notebook works without Drive in a single session.
+
+Anyone with Colab access can explore and train. The private classroom link is distributed separately. The instructor keeps the blind labels and scores submissions. Only an official loss below **0.30** unlocks extra data for that team.
 
 <details><summary>Original local installation guide and previous competition examples</summary>
 
