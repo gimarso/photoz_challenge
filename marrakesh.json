@@ -3,6 +3,21 @@
   "rows": [
     {
       "team": "Andromeda",
+      "model": "GB",
+      "algorithm": "Gradient boosting",
+      "bonus": 0.04414245,
+      "version": 1,
+      "loss": 0.5429155,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.5429155
+        }
+      ],
+      "color": "#50d7ff"
+    },
+    {
+      "team": "Andromeda",
       "model": "ANN",
       "algorithm": "Neural network",
       "bonus": 0.02585099,
