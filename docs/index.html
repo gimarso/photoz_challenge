@@ -14,25 +14,38 @@ footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
 @media(max-width:660px){header{align-items:flex-start;flex-direction:column}summary{gap:10px}body{padding:5vw}#status{font-size:13px}}
 </style>
 <header><div><small>Marrakesh</small><h1>Photo-Z Challenge</h1></div>
-<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/68d203f14362907d445e28ed15c67110fdea92b0/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
+<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/c4f99ab85c7c01bdac26eeb1e26ab89cf2facb83/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
 <section id="classroom" hidden style="padding-bottom:32px">
 <button id="copy" style="cursor:pointer;background:#68edf8;border:none;border-radius:8px;color:#001018;font:600 20px system-ui;padding:12px 20px">Copy class link</button>
 <a id="portal" hidden target="_blank" rel="noreferrer" style="margin-left:20px;font-size:19px">Upload a CSV ↗</a>
 <p id="help">Copy this link and open Colab once. Paste it in Submit. Reuse the same tab for each model.</p></section>
 <main><nav><h2>Leaderboard</h2><span id="status">Connecting…</span></nav>
-<p>Lower loss wins. Up to three models per team. Select a model for its history.</p>
+<p>Lower loss wins. Up to three models per team. Official loss &lt; 0.30 unlocks extra data.</p>
+<p><button id="refresh" style="font:inherit;background:#111923;color:#68edf8;border:1px solid #405565;padding:8px 16px;border-radius:8px;cursor:pointer">Refresh now</button> <span id="sync"></span></p>
 <div id="rows" aria-live="polite"></div></main>
 <footer>Train in Colab. In Evaluate, choose a model and select Choose this run. Submit with the class link and team PIN. The latest accepted submission counts for each model.<p><a href="https://colab.research.google.com/drive/1tjGLapbjM98dcKJGgYBUp2keROuDwLrC">Advanced notebook ↗</a></p></footer>
 <script>
 const el=id=>document.getElementById(id), node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const score=x=>x>=10?x.toPrecision(4):x.toFixed(5);
 const source='https://raw.githubusercontent.com/gimarso/photoz_challenge/refs/heads/codex/marrakesh/marrakesh.json';
-let previous='';
+let previous='',live=null,loading=false;
+async function sourceData(){
+ if(live){
+  try{
+   const r=await fetch(live.url+'standings',{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4500)});
+   const data=await r.json();
+   if(r.ok && data.room===live.identity)return [data,true]
+  }catch{}
+ }
+ const res=await fetch(source+'?check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8500)});
+ if(!res.ok)throw Error();
+ return [await res.json(),false]
+}
 async function load(){
+ if(loading || document.hidden)return
+ loading=true
  try{
-  const res=await fetch(source+'?check='+Math.floor(Date.now()/15000),{cache:'no-store',signal:AbortSignal.timeout(10000)});
-  if(!res.ok)throw Error();
-  const data=await res.json();
+  const [data,direct]=await sourceData();
   if(data.event!=='Marrakesh'||!Array.isArray(data.rows))throw Error();
   const key=JSON.stringify(data.rows);
   if(previous!==key){
@@ -40,15 +53,16 @@ async function load(){
    list.replaceChildren();
    if(!data.rows.length)list.append(node('p','Waiting for the first submission.'));
    data.rows.forEach((r,i)=>{
-    const d=node('details',''),s=node('summary',''),name=node('strong',r.team+' · '+r.model+'  /  '+r.algorithm);
+    const d=node('details',''),s=node('summary',''),name=node('strong',r.team+' · '+r.model+'  /  '+r.algorithm+(r.unlocked?'  ★ Extra data':''));
     d.dataset.name=r.team+'/'+r.model;d.open=open.has(d.dataset.name);name.style.color=r.color;
     s.append(node('span',String(i+1).padStart(2,'0')),name,node('span','v'+r.version),node('b',score(r.loss)));
-    d.append(s,node('p','Bonus '+score(r.bonus)+'\n'+r.history.map(v=>'v'+v.version+'     '+score(v.loss)).join('\n')));list.append(d)
+    d.append(s,node('p','NLL bonus '+score(r.bonus)+'\n'+r.history.map(v=>'v'+v.version+'     '+score(v.loss)).join('\n')));list.append(d)
    });
    previous=key;
   }
+  el('sync').textContent=direct?'Live classroom':'GitHub copy · new scores may take a moment.';
   el('status').textContent='Checked '+new Date().toLocaleTimeString();
- }catch{el('status').textContent='Reconnecting…'}
+ }catch{el('status').textContent='Reconnecting…';el('sync').textContent='Showing the last available scores.'}finally{loading=false}
 }
 async function resolveClass(value){
  const match=/^https:\/\/gimarso\.github\.io\/photoz_challenge\/#class=([a-f0-9]{32})$/.exec(value.trim())
@@ -70,10 +84,13 @@ if(/^#class=[a-f0-9]{32}$/.test(location.hash)){
   catch{el('help').textContent='Copy the full address from your browser.'}
  }
  async function connect(){
-  try{const {url}=await resolveClass(location.href);el('portal').href=url;el('portal').hidden=false}
-  catch{el('portal').hidden=true}
+  try{live=await resolveClass(location.href);el('portal').href=live.url;el('portal').hidden=false}
+  catch{el('portal').hidden=true;live=null}finally{load()}
  }
- connect();setInterval(connect,30000)
-}
-load();setInterval(load,15000)
+ connect();setInterval(()=>{if(!document.hidden)connect()},45000)
+}else load()
+el('refresh').onclick=load
+document.addEventListener('visibilitychange',load)
+window.addEventListener('focus',load)
+setInterval(load,5000)
 </script></html>

@@ -1,6 +1,14 @@
 # 🌌 Photo-Z Challenge · Marrakesh
 
-[**🚀 Open in Google Colab**](https://colab.research.google.com/drive/1tjGLapbjM98dcKJGgYBUp2keROuDwLrC)   ·   [**🏆 Leaderboard and version history**](https://gimarso.github.io/photoz_challenge/)
+[**🚀 Open Photo-Z Lab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/c4f99ab85c7c01bdac26eeb1e26ab89cf2facb83/PhotoZ_Guided.ipynb) · [**🏆 Leaderboard**](https://gimarso.github.io/photoz_challenge/)
+
+**Guided lab** · Use one Colab tab. Run the cell once. In Build, name your model and choose the photometry. Photometric errors are optional inputs. Defaults keep J-PAS fluxes as supplied, fill gaps with zero and scale broadband inputs by the training median and MAD. You can change these settings. All tree models accept the full training set. Above 25% training can be much slower and use more memory.
+
+**Submit** · Choose the run, paste the class link once, enter the team alias and PIN and click Submit predictions. The receipt gives the official score. Open Leaderboard from the receipt for live updates. The public GitHub copy can lag. Retry the same saved run if the connection fails. Each team can maintain three model names.
+
+**Uncertainties** · The guided model predicts redshift. A separate calibration uses RMS residuals in 30 bins of predicted redshift on 7,000 reserved objects. The other 28,000 measure validation performance. The Gaussian NLL bonus applies separately to each blind population. It is independent of the data reward.
+
+**Advanced notebook** · [Open in Google Colab](https://colab.research.google.com/drive/1tjGLapbjM98dcKJGgYBUp2keROuDwLrC)   ·   [**🏆 Leaderboard and version history**](https://gimarso.github.io/photoz_challenge/)
 
 1. **Step 2** · Set `group_name` to your team alias. Choose **Runtime → Run all**.
 2. **Step 4** · Paste the instructor’s class link, enter a six-digit team PIN and click **Submit predictions**.
@@ -356,9 +364,9 @@ The weights ($W_{cat}$) reflect the challenge priorities, placing heavy emphasis
 
 ### 🎁 6.7 Scalability Bonus: Level Up!
 
-Any team that manages to bring their total loss below **0.35** will unlock a special reward! 
+For Marrakesh, an official blind-test loss **strictly below 0.30** unlocks extra training and validation data for the whole team. The validation estimate does not qualify. Later submissions keep the reward.
 
-We will gift you an extra **Training Set + Validation Set**  to help you scale your model even further and reach new heights! 🚀 Show us what your architecture is capable of! 🔥
+In the guided lab, enter the team PIN again in Submit and click **Get extra data** (400 MB). In Build, enable **Extra data**. After excluding repeated IDs, this adds 319,199 training examples and 34,897 validation examples for the learning curve. Evaluate keeps the original comparison sample.
 
 
 ## 🏁 7. COMPETITION RESULTS 
