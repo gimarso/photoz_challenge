@@ -34,6 +34,22 @@
       "color": "#ffae44"
     },
     {
+      "team": "Alpha",
+      "model": "GB",
+      "algorithm": "Gradient boosting",
+      "bonus": 0.05158463,
+      "version": 1,
+      "loss": 0.45227535,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.45227535
+        }
+      ],
+      "unlocked": false,
+      "color": "#ffae44"
+    },
+    {
       "team": "Andromeda",
       "model": "GB",
       "algorithm": "Gradient boosting",
