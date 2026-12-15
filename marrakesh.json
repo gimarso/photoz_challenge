@@ -24,6 +24,18 @@
         }
       ],
       "color": "#ffae44"
+    },
+    {
+      "team": "Adnromeda2",
+      "version": 1,
+      "loss": 0.78869552,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.78869552
+        }
+      ],
+      "color": "#dd8bff"
     }
   ],
   "schema": 1
