@@ -2,6 +2,22 @@
   "event": "Marrakesh",
   "rows": [
     {
+      "team": "Alpha",
+      "model": "ANN",
+      "algorithm": "Neural network",
+      "bonus": 0.03688285,
+      "version": 1,
+      "loss": 0.41106938,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.41106938
+        }
+      ],
+      "unlocked": false,
+      "color": "#ffae44"
+    },
+    {
       "team": "Andromeda",
       "model": "GB",
       "algorithm": "Gradient boosting",
