@@ -1,6 +1,22 @@
 {
   "event": "Marrakesh",
-  "rows": [],
+  "rows": [
+    {
+      "team": "Andromeda",
+      "model": "ANN",
+      "algorithm": "Neural network",
+      "bonus": 0.02585099,
+      "version": 1,
+      "loss": 0.70779679,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.70779679
+        }
+      ],
+      "color": "#50d7ff"
+    }
+  ],
   "schema": 2,
   "route": "TcIU3JsIEx9jv2Cj3Q2FNY8IZgHfKWfW5B4o1YxZIKnAKPV1sqe2bw1oUUttuURHHyjzXUm8SQcZuezJPtFLxhr44rSl+PwBqsiQCaxkTL6O3NKwAp16NsBqgB51rptLziclzCIajfUPnbvvsTRhFBtFSR6jA7X9zR47H2aIpZMvsfwu1w=="
 }
