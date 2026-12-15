@@ -14,11 +14,15 @@ footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
 @media(max-width:660px){header{align-items:flex-start;flex-direction:column}summary{gap:10px}body{padding:5vw}#status{font-size:13px}}
 </style>
 <header><div><small>Marrakesh</small><h1>Photo-Z Challenge</h1></div>
-<a href="https://colab.research.google.com/drive/1tjGLapbjM98dcKJGgYBUp2keROuDwLrC" target="_blank" rel="noopener">Open in Colab ↗</a></header>
+<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/b3ff0c906f04319b43ca4a146fc1bc4973b59d1b/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
+<section id="classroom" hidden style="padding-bottom:32px">
+<button id="copy" style="cursor:pointer;background:#68edf8;border:none;border-radius:8px;color:#001018;font:600 20px system-ui;padding:12px 20px">Copy class link</button>
+<a id="portal" hidden target="_blank" rel="noreferrer" style="margin-left:20px;font-size:19px">Upload a CSV ↗</a>
+<p id="help">Paste this link in Submit. Use the same team name and PIN for all three models.</p></section>
 <main><nav><h2>Leaderboard</h2><span id="status">Connecting…</span></nav>
-<p>Lower loss wins. Select a team to see earlier versions.</p>
+<p>Lower loss wins. Up to three models per team. Select a model for its history.</p>
 <div id="rows" aria-live="polite"></div></main>
-<footer>Set your team name in Step 2, then click <b>Run all</b>. Submit in Step 4 with the class link and your team PIN. Only your latest valid version counts.<p><a href="https://github.com/gimarso/photoz_challenge/tree/codex/marrakesh">Course materials</a></p></footer>
+<footer>Train in Colab. In Evaluate, choose a model and select Choose this run. Submit with the class link and team PIN. The latest accepted submission counts for each model.<p><a href="https://colab.research.google.com/drive/1tjGLapbjM98dcKJGgYBUp2keROuDwLrC">Advanced notebook ↗</a></p></footer>
 <script>
 const el=id=>document.getElementById(id), node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 const score=x=>x>=10?x.toPrecision(4):x.toFixed(5);
@@ -36,15 +40,40 @@ async function load(){
    list.replaceChildren();
    if(!data.rows.length)list.append(node('p','Waiting for the first submission.'));
    data.rows.forEach((r,i)=>{
-    const d=node('details',''),s=node('summary',''),name=node('strong',r.team);
-    d.dataset.name=r.team;d.open=open.has(r.team);name.style.color=r.color;
+    const d=node('details',''),s=node('summary',''),name=node('strong',r.team+' · '+r.model+'  /  '+r.algorithm);
+    d.dataset.name=r.team+'/'+r.model;d.open=open.has(d.dataset.name);name.style.color=r.color;
     s.append(node('span',String(i+1).padStart(2,'0')),name,node('span','v'+r.version),node('b',score(r.loss)));
-    d.append(s,node('p',r.history.map(v=>'v'+v.version+'     '+score(v.loss)).join('\n')));list.append(d)
+    d.append(s,node('p','Bonus '+score(r.bonus)+'\n'+r.history.map(v=>'v'+v.version+'     '+score(v.loss)).join('\n')));list.append(d)
    });
    previous=key;
   }
   el('status').textContent='Checked '+new Date().toLocaleTimeString();
  }catch{el('status').textContent='Reconnecting…'}
+}
+async function resolveClass(value){
+ const match=/^https:\/\/gimarso\.github\.io\/photoz_challenge\/#class=([a-f0-9]{32})$/.exec(value.trim())
+ if(!match)return {url:value,identity:''}
+ const r=await fetch('https://raw.githubusercontent.com/gimarso/photoz_challenge/refs/heads/codex/marrakesh/marrakesh.json?r='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ const data=await r.json()
+ if(!data.route)throw Error('Class unavailable. Check the link or download your CSV.')
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(match[1].match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
+ const buf=Uint8Array.from(atob(data.route),x=>x.charCodeAt(0))
+ const [url,identity]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))))
+ if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/[A-Za-z0-9_-]{12}\/$/.test(url)||!/^[a-f0-9]{24}$/.test(identity))throw Error('Check the class link.')
+ return {url,identity}
+}
+
+if(/^#class=[a-f0-9]{32}$/.test(location.hash)){
+ el('classroom').hidden=false
+ el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);el('copy').textContent='Copied ✓'}
+  catch{el('help').textContent='Copy the full address from your browser.'}
+ }
+ async function connect(){
+  try{const {url}=await resolveClass(location.href);el('portal').href=url;el('portal').hidden=false}
+  catch{el('portal').hidden=true}
+ }
+ connect();setInterval(connect,30000)
 }
 load();setInterval(load,15000)
 </script></html>
