@@ -14,6 +14,7 @@
           "loss": 0.5429155
         }
       ],
+      "unlocked": false,
       "color": "#50d7ff"
     },
     {
@@ -29,6 +30,7 @@
           "loss": 0.70779679
         }
       ],
+      "unlocked": false,
       "color": "#50d7ff"
     }
   ],
