@@ -1,6 +1,6 @@
 # 🌌 Photo-Z Challenge · Marrakesh
 
-[**🚀 Open Photo-Z Lab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/PhotoZ_Guided.ipynb) · [**🏆 Leaderboard**](https://gimarso.github.io/photoz_challenge/)
+[**🚀 Open Photo-Z Lab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/PhotoZ_Guided.ipynb) · [**🏆 Leaderboard**](https://gimarso.github.io/photoz_challenge/)
 
 **Guided lab** · Use one Colab tab. Run the cell once. In Build, name your model and choose the photometry. Photometric errors are optional inputs. Defaults keep J-PAS fluxes as supplied, fill gaps with zero and scale broadband inputs by the training median and MAD. You can change these settings. All tree models accept the full training set. Above 25% training can be much slower and use more memory.
 
@@ -10,7 +10,7 @@
 
 ## 🐍 Python notebook
 
-[**Open the complete notebook in Colab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/Marrakesh.ipynb)
+[**Open the complete notebook in Colab**](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/Marrakesh.ipynb)
 
 Start with one tab and run the setup once. Train, compare and inspect models in Python. The last cell opens the interactive lab in the same runtime. Set **show_interface** to true and run that cell. Submissions start in preview mode. The class link and PIN are requested privately at submission time.
 
@@ -18,10 +18,10 @@ Start with one tab and run the setup once. Train, compare and inspect models in 
 
 ### Individual steps
 
-1. [🔭 Explore](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/step_1_data_visualization.ipynb)
-2. [🧠 Build](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/step_2_train_model.ipynb)
-3. [📊 Evaluate](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/step_3_test_validation.ipynb)
-4. [🚀 Submit](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/step_4_submit_predictions.ipynb)
+1. [🔭 Explore](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/step_1_data_visualization.ipynb)
+2. [🧠 Build](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/step_2_train_model.ipynb)
+3. [📊 Evaluate](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/step_3_test_validation.ipynb)
+4. [🚀 Submit](https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/step_4_submit_predictions.ipynb)
 
 For separate notebooks, use **save_to_drive** in each to carry trained models from Build to Evaluate and Submit. Close the previous runtime before continuing. The complete notebook works without Drive in a single session.
 
