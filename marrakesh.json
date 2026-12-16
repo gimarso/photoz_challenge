@@ -16,6 +16,22 @@
       ],
       "unlocked": false,
       "color": "#50d7ff"
+    },
+    {
+      "team": "oussama",
+      "model": "mc",
+      "algorithm": "Neural network",
+      "bonus": 0.01601672,
+      "version": 1,
+      "loss": 0.84654106,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.84654106
+        }
+      ],
+      "unlocked": false,
+      "color": "#ffae44"
     }
   ],
   "schema": 2,
