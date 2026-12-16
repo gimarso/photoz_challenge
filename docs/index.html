@@ -14,13 +14,13 @@ footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
 @media(max-width:660px){header{align-items:flex-start;flex-direction:column}summary{gap:10px}body{padding:5vw}#status{font-size:13px}}
 </style>
 <header><div><small>Marrakesh</small><h1>Photo-Z Challenge</h1></div>
-<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
+<a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/PhotoZ_Guided.ipynb" target="_blank" rel="noopener">Open Photo-Z Lab ↗</a></header>
 <section id="classroom" hidden style="padding-bottom:32px">
 <p id="gate" role="status" style="font-size:20px;font-weight:650;color:#ffbf67">Checking submissions… You can explore, train and evaluate now.</p>
 <button id="copy" style="cursor:pointer;background:#68edf8;border:none;border-radius:8px;color:#001018;font:600 20px system-ui;padding:12px 20px">Copy class link</button>
 <a id="portal" hidden target="_blank" rel="noreferrer" style="margin-left:20px;font-size:19px">Upload a CSV ↗</a>
 <p id="help">Open Colab once. Reuse the same tab for each model.</p></section>
-<p style="margin:0 0 1.6rem"><a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/ed95b6e628cd0711a29bba38d5351f0c99468be9/Marrakesh.ipynb" rel="noreferrer">Open the Python notebook ↗</a> &nbsp; · &nbsp; <a href="https://github.com/gimarso/photoz_challenge/tree/codex/marrakesh" rel="noreferrer">GitHub ↗</a></p>
+<p style="margin:0 0 1.6rem"><a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/Marrakesh.ipynb" rel="noreferrer">Open the Python notebook ↗</a> &nbsp; · &nbsp; <a href="https://github.com/gimarso/photoz_challenge/tree/codex/marrakesh" rel="noreferrer">GitHub ↗</a></p>
 <main><nav><h2>Leaderboard</h2><span id="status">Connecting…</span></nav>
 <p>Lower loss wins. Up to three models per team. Official loss &lt; 0.30 unlocks extra data.</p>
 <p><button id="refresh" style="font:inherit;background:#111923;color:#68edf8;border:1px solid #405565;padding:8px 16px;border-radius:8px;cursor:pointer">Refresh now</button> <span id="sync"></span></p>
@@ -99,7 +99,7 @@ function showGate(open,alt){
  else el('portal').removeAttribute('href')
  if(alt){
   gate.style.color='#84eab6'
-  gate.textContent='Already trained? Select Download CSV in Colab, then Upload a CSV here. On Pinggy, continue to the classroom and choose Upload a CSV instead.'
+  gate.textContent='Open Photo-Z Lab and run the cell. In Submit, paste the class link, enter your team name and PIN, then click Submit predictions.'
   return
  }
  gate.style.color=open?'#84eab6':'#ffbf67'
