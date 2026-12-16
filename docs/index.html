@@ -54,6 +54,25 @@ async function readLive(target){
  if(!r.ok||d.room!==target.identity)throw Error()
  return d
 }
+let backup=null, lastBackup=0
+async function readBackup(){
+ if(!classroom)return null
+ if(Date.now()-lastBackup<45000 && backup && backup.until>Date.now())return backup
+ lastBackup=Date.now()
+ for(const base of ['https://api.github.com/repos/gimarso/photoz_challenge/contents/classroom-relay.json?ref=codex%2Fmarrakesh&','https://raw.githubusercontent.com/gimarso/photoz_challenge/refs/heads/codex/marrakesh/classroom-relay.json?']){
+  try{
+   const r=await fetch(base+'t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(4400)})
+   if(!r.ok)continue
+   const data=await r.json()
+   if(!(data.expires*1000>Date.now()))continue
+   const target=await resolveClass(location.href,data)
+   if(!target.url.includes('.run.pinggy-free.link/'))continue
+   backup={...target,until:data.expires*1000}
+   return backup
+  }catch{}
+ }
+ return backup && backup.until>Date.now()?backup:null
+}
 async function sourceData(){
  if(live){
   try{return [await readLive(live),true]}catch{live=null;el('portal').hidden=true}
@@ -70,12 +89,19 @@ async function sourceData(){
  if(lastGood && lastGood.some(row=>!d.rows.some(r=>r.team===row.team && r.model===row.model && r.version>=row.version)))throw Error()
  return [d,false]
 }
-function showGate(open){
+function showGate(open,alt){
  if(!classroom)return
  const gate=el('gate')
- el('portal').hidden=!open
- if(open)el('portal').href=live.url
+ el('portal').hidden=!open&&!alt
+
+ if(alt)el('portal').href=alt.url
+ else if(open)el('portal').href=live.url
  else el('portal').removeAttribute('href')
+ if(alt){
+  gate.style.color='#84eab6'
+  gate.textContent='Already trained? Select Download CSV in Colab, then Upload a CSV here. On Pinggy, continue to the classroom and choose Upload a CSV instead.'
+  return
+ }
  gate.style.color=open?'#84eab6':'#ffbf67'
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Casablanca'}).format(new Date())
  gate.textContent=open?'Submissions open · Copy the class link and paste it in Submit.':
@@ -87,7 +113,7 @@ async function load(){
  try{
   const [data,direct]=await sourceData();
   if(data.event!=='Marrakesh'||!Array.isArray(data.rows))throw Error();
-  showGate(direct && data.accepting===true)
+  showGate(direct && data.accepting===true,direct?null:await readBackup())
   lastGood=data.rows;
   const key=JSON.stringify(data.rows);
   if(previous!==key){
@@ -104,7 +130,7 @@ async function load(){
   }
   el('sync').textContent=direct?'Live classroom':'GitHub copy · new scores may take a moment.';
   el('status').textContent='Checked '+new Date().toLocaleTimeString();
- }catch{showGate(false);el('status').textContent='Reconnecting…';el('sync').textContent='Showing the last available scores.'}finally{loading=false}
+ }catch{showGate(false,await readBackup());el('status').textContent='Reconnecting…';el('sync').textContent='Showing the last available scores.'}finally{loading=false}
 }
 async function resolveClass(value,data){
  const match=/^https:\/\/gimarso\.github\.io\/photoz_challenge\/#class=([a-f0-9]{32})$/.exec(value.trim())
@@ -113,7 +139,7 @@ async function resolveClass(value,data){
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(match[1].match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
  const buf=Uint8Array.from(atob(data.route),x=>x.charCodeAt(0))
  const [url,identity]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))))
- if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/[A-Za-z0-9_-]{12}\/$/.test(url)||!/^[a-f0-9]{24}$/.test(identity))throw Error('Check the class link.')
+ if(!/^https:\/\/[a-z0-9-]+\.(?:trycloudflare\.com|run\.pinggy-free\.link)\/[A-Za-z0-9_-]{12}\/$/.test(url)||!/^[a-f0-9]{24}$/.test(identity))throw Error('Check the class link.')
  return {url,identity}
 }
 
@@ -125,7 +151,7 @@ if(classroom){
  }
 }
 load()
-el('refresh').onclick=()=>{if(!loading){checkedAPI=0;load()}}
+el('refresh').onclick=()=>{if(!loading){checkedAPI=0;lastBackup=0;load()}}
 document.addEventListener('visibilitychange',load)
 window.addEventListener('focus',load)
 setInterval(load,5000)
