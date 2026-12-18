@@ -122,6 +122,22 @@
       "color": "#dd8bff"
     },
     {
+      "team": "TheBrightStars",
+      "model": "nn11",
+      "algorithm": "Neural network",
+      "bonus": 0.03051883,
+      "version": 1,
+      "loss": 0.52753273,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.52753273
+        }
+      ],
+      "unlocked": false,
+      "color": "#91a3ff"
+    },
+    {
       "team": "Sirius",
       "model": "NN-10",
       "algorithm": "Neural network",
