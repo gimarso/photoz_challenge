@@ -22,6 +22,22 @@
       "color": "#dd8bff"
     },
     {
+      "team": "ZERO",
+      "model": "MED 6",
+      "algorithm": "Neural network",
+      "bonus": 0.03071005,
+      "version": 1,
+      "loss": 0.46856853,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.46856853
+        }
+      ],
+      "unlocked": false,
+      "color": "#fff37d"
+    },
+    {
       "team": "ROMAN",
       "model": "er",
       "algorithm": "Neural network",
