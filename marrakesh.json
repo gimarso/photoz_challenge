@@ -52,6 +52,22 @@
       ],
       "unlocked": false,
       "color": "#dd8bff"
+    },
+    {
+      "team": "Sirius",
+      "model": "NN-10",
+      "algorithm": "Neural network",
+      "bonus": 0.02444593,
+      "version": 1,
+      "loss": 0.57751362,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.57751362
+        }
+      ],
+      "unlocked": false,
+      "color": "#ff637a"
     }
   ],
   "schema": 2,
