@@ -22,22 +22,6 @@
       "color": "#dd8bff"
     },
     {
-      "team": "ROMANA1",
-      "model": "ROMAN",
-      "algorithm": "Neural network",
-      "bonus": 0.03475344,
-      "version": 1,
-      "loss": 0.42804201,
-      "history": [
-        {
-          "version": 1,
-          "loss": 0.42804201
-        }
-      ],
-      "unlocked": false,
-      "color": "#86ed7a"
-    },
-    {
       "team": "ROMAN",
       "model": "er",
       "algorithm": "Neural network",
