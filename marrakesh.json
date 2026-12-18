@@ -27,6 +27,22 @@
     },
     {
       "team": "ZERO",
+      "model": "MED 2",
+      "algorithm": "Neural network",
+      "bonus": 0.03523002,
+      "version": 1,
+      "loss": 0.46040546,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.46040546
+        }
+      ],
+      "unlocked": false,
+      "color": "#fff37d"
+    },
+    {
+      "team": "ZERO",
       "model": "MED 6",
       "algorithm": "Neural network",
       "bonus": 0.03071005,
