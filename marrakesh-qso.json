@@ -3,6 +3,19 @@
   "sample": "QSO",
   "rows": [
     {
+      "team": "TheBrightStars",
+      "model": "nn11",
+      "version": 1,
+      "total": 0.52753273,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.8765665628676986,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
       "team": "Sirius",
       "model": "WOW III",
       "version": 1,
