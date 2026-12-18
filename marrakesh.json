@@ -42,6 +42,22 @@
       "color": "#fff37d"
     },
     {
+      "team": "Sirius",
+      "model": "WOW",
+      "algorithm": "Neural network",
+      "bonus": 0.02667333,
+      "version": 1,
+      "loss": 0.48938871,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.48938871
+        }
+      ],
+      "unlocked": false,
+      "color": "#ff637a"
+    },
+    {
       "team": "ZERO",
       "model": "MED 4",
       "algorithm": "Neural network",
