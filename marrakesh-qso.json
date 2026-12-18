@@ -3,6 +3,19 @@
   "sample": "QSO",
   "rows": [
     {
+      "team": "Sirius",
+      "model": "WOW III",
+      "version": 1,
+      "total": 0.43285992,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.388007702859133,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
       "team": "ZERO",
       "model": "MED 2",
       "version": 1,
