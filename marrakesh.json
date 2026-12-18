@@ -5,10 +5,14 @@
       "team": "ROMAN",
       "model": "Roman",
       "algorithm": "Neural network",
-      "bonus": 0.02996157,
-      "version": 1,
-      "loss": 0.50572902,
+      "bonus": 0.03475344,
+      "version": 2,
+      "loss": 0.42804201,
       "history": [
+        {
+          "version": 2,
+          "loss": 0.42804201
+        },
         {
           "version": 1,
           "loss": 0.50572902
