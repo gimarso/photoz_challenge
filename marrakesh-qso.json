@@ -3,6 +3,19 @@
   "sample": "QSO",
   "rows": [
     {
+      "team": "ZERO",
+      "model": "MED 4",
+      "version": 1,
+      "total": 0.49954506,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.2846607491838181,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
       "team": "ROMAN",
       "model": "Roman",
       "version": 3,
