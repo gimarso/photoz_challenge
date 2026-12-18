@@ -4,6 +4,32 @@
   "rows": [
     {
       "team": "ZERO",
+      "model": "MED 2",
+      "version": 1,
+      "total": 0.46040546,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.33801847770009,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
+      "team": "Sirius",
+      "model": "WOW",
+      "version": 1,
+      "total": 0.48938871,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.5688187056670325,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
+      "team": "ZERO",
       "model": "MED 4",
       "version": 1,
       "total": 0.49954506,
