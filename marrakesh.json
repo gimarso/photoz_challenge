@@ -2,6 +2,22 @@
   "event": "Marrakesh",
   "rows": [
     {
+      "team": "Sirius",
+      "model": "WOW III",
+      "algorithm": "Neural network",
+      "bonus": 0.02588595,
+      "version": 1,
+      "loss": 0.43285992,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.43285992
+        }
+      ],
+      "unlocked": false,
+      "color": "#ff637a"
+    },
+    {
       "team": "ROMAN",
       "model": "Roman",
       "algorithm": "Neural network",
