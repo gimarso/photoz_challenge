@@ -1,0 +1,76 @@
+{
+  "event": "Marrakesh",
+  "sample": "QSO",
+  "rows": [
+    {
+      "team": "TheBrightStars",
+      "model": "Boost3",
+      "version": 1,
+      "total": 0.63020664,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.9828131135273503,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
+      "team": "ZERO",
+      "model": "MED 6",
+      "version": 1,
+      "total": 0.46856853,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.26685339423325305,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
+      "team": "Sirius",
+      "model": "NN-10",
+      "version": 1,
+      "total": 0.57751362,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.8434292486009378,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
+      "team": "ROMAN",
+      "model": "er",
+      "version": 1,
+      "total": 0.52229778,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.48551537198799405,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
+      "team": "ROMAN",
+      "model": "Roman",
+      "version": 2,
+      "total": 0.42804201,
+      "history": [
+        {
+          "version": 2,
+          "loss": 0.3312496922636933,
+          "bonus": 0.0
+        },
+        {
+          "version": 1,
+          "loss": 0.6691901667201415,
+          "bonus": 0.0
+        }
+      ]
+    }
+  ]
+}
