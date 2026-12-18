@@ -36,6 +36,22 @@
       ],
       "unlocked": false,
       "color": "#86ed7a"
+    },
+    {
+      "team": "ROMAN",
+      "model": "er",
+      "algorithm": "Neural network",
+      "bonus": 0.02562345,
+      "version": 1,
+      "loss": 0.52229778,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.52229778
+        }
+      ],
+      "unlocked": false,
+      "color": "#dd8bff"
     }
   ],
   "schema": 2,
