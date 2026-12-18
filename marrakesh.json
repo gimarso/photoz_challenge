@@ -1,39 +1,5 @@
 {
   "event": "Marrakesh",
-  "rows": [
-    {
-      "team": "Andromeda",
-      "model": "NN64",
-      "algorithm": "Neural network",
-      "bonus": 0.02491551,
-      "version": 1,
-      "loss": 0.65779671,
-      "history": [
-        {
-          "version": 1,
-          "loss": 0.65779671
-        }
-      ],
-      "unlocked": false,
-      "color": "#50d7ff"
-    },
-    {
-      "team": "oussama",
-      "model": "mc",
-      "algorithm": "Neural network",
-      "bonus": 0.01601672,
-      "version": 1,
-      "loss": 0.84654106,
-      "history": [
-        {
-          "version": 1,
-          "loss": 0.84654106
-        }
-      ],
-      "unlocked": false,
-      "color": "#ffae44"
-    }
-  ],
-  "schema": 2,
-  "route": "t9IEt73mVJXAril2MxZXM2kFTu4nyM7Ht5XL5Bcr1YwNjYoPy90aSyQ9efhsqbvFem+o6zbUHGCDSoQVjEGm5AHA+nJJNftDlDM3nz2R3ZTAtz6Q+2/cvbkWJIobCJCKUHA2B1q7U7iJHd4U/OveUles5uGs+7tN27KQsLsGKi+DTZpwSEHfFzKy3g=="
+  "rows": [],
+  "schema": 2
 }
