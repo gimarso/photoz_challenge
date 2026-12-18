@@ -3,6 +3,29 @@
   "sample": "QSO",
   "rows": [
     {
+      "team": "ROMAN",
+      "model": "Roman",
+      "version": 3,
+      "total": 0.44070896,
+      "history": [
+        {
+          "version": 3,
+          "loss": 0.27319966278904373,
+          "bonus": 0.0
+        },
+        {
+          "version": 2,
+          "loss": 0.3312496922636933,
+          "bonus": 0.0
+        },
+        {
+          "version": 1,
+          "loss": 0.6691901667201415,
+          "bonus": 0.0
+        }
+      ]
+    },
+    {
       "team": "TheBrightStars",
       "model": "Boost3",
       "version": 1,
@@ -50,24 +73,6 @@
         {
           "version": 1,
           "loss": 0.48551537198799405,
-          "bonus": 0.0
-        }
-      ]
-    },
-    {
-      "team": "ROMAN",
-      "model": "Roman",
-      "version": 2,
-      "total": 0.42804201,
-      "history": [
-        {
-          "version": 2,
-          "loss": 0.3312496922636933,
-          "bonus": 0.0
-        },
-        {
-          "version": 1,
-          "loss": 0.6691901667201415,
           "bonus": 0.0
         }
       ]
