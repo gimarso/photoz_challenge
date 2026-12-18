@@ -11,6 +11,10 @@ summary{cursor:pointer;list-style:none;font-size:clamp(17px,3vw,25px);padding:18
 details{border-top:1px solid #2c3038}details p{padding-left:42px;white-space:pre-line;font-variant-numeric:tabular-nums}
 summary span,footer,#status{font-size:15px;color:#aeb9c6}#status{color:#84eab6}
 footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
+#qso{margin-top:42px;border-top:1px solid #343841;padding-top:30px;scroll-margin-top:12px}
+.jump{font:inherit;font-weight:600;color:#62dfff;cursor:pointer;border:0;background:transparent;padding:10px 0}
+#to-qso{margin-right:auto}#qso span{font-size:16px}
+main>nav,#qso nav{flex-wrap:wrap;row-gap:4px}
 @media(max-width:660px){header{align-items:flex-start;flex-direction:column}summary{gap:10px}body{padding:5vw}#status{font-size:13px}}
 </style>
 <header><div><small>Marrakesh</small><h1>Photo-Z Challenge</h1></div>
@@ -21,10 +25,15 @@ footer{margin-top:36px;border-top:1px solid #343841;padding-top:24px}
 <a id="portal" hidden target="_blank" rel="noreferrer" style="margin-left:20px;font-size:19px">Upload a CSV ↗</a>
 <p id="help">Open Colab once. Reuse the same tab for each model.</p></section>
 <p style="margin:0 0 1.6rem"><a href="https://colab.research.google.com/github/gimarso/photoz_challenge/blob/74423312e53efe399d2b455cec0e114d4109cb7c/Marrakesh.ipynb" rel="noreferrer">Open the Python notebook ↗</a> &nbsp; · &nbsp; <a href="https://github.com/gimarso/photoz_challenge/tree/codex/marrakesh" rel="noreferrer">GitHub ↗</a></p>
-<main><nav><h2>Leaderboard</h2><span id="status">Connecting…</span></nav>
+<main><nav><h2 id="general" tabindex="-1">Leaderboard</h2><button class="jump" id="to-qso">QSO leaderboard ↓</button><span id="status">Connecting…</span></nav>
 <p>Lower loss wins. Up to three models per team. Official loss &lt; 0.30 unlocks extra data.</p>
 <p><button id="refresh" style="font:inherit;background:#111923;color:#68edf8;border:1px solid #405565;padding:8px 16px;border-radius:8px;cursor:pointer">Refresh now</button> <span id="sync"></span></p>
-<div id="rows" aria-live="polite"></div></main>
+<div id="rows" aria-live="polite"></div>
+<section id="qso" aria-labelledby="qso-title">
+<nav><h2 id="qso-title" tabindex="-1">QSO leaderboard</h2><button class="jump" id="to-general">Back to overall ↑</button></nav>
+<p>30,000 quasars only. Lower QSO loss wins. The overall ranking and extra data rules stay the same.</p>
+<div id="qso-rows" aria-live="polite">Loading QSO scores…</div>
+</section></main>
 <footer>Train in Colab. In Evaluate, choose a model and select Choose this run. Submit with the class link and team PIN. The latest accepted submission counts for each model.</footer>
 <script>
 const el=id=>document.getElementById(id), node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
@@ -130,6 +139,7 @@ async function load(){
   }
   el('sync').textContent=direct?'Live classroom':'GitHub copy · new scores may take a moment.';
   el('status').textContent='Checked '+new Date().toLocaleTimeString();
+  loadQso()
  }catch{showGate(false,await readBackup());el('status').textContent='Reconnecting…';el('sync').textContent='Showing the last available scores.'}finally{loading=false}
 }
 async function resolveClass(value,data){
@@ -143,6 +153,51 @@ async function resolveClass(value,data){
  return {url,identity}
 }
 
+// Keep the classroom hash intact when moving between the two rankings.
+el('to-qso').onclick=()=>{el('qso-title').focus({preventScroll:true});el('qso').scrollIntoView()}
+el('to-general').onclick=()=>{el('general').focus({preventScroll:true});el('general').scrollIntoView()}
+let qsoData=[],qsoLoading=false,qsoRetry=0,qsoKey=''
+function drawQso(){
+ const rows=lastGood||[]
+ const ranked=[]
+ for(const r of rows){
+  const q=qsoData.find(x=>x.team===r.team&&x.model===r.model&&x.version===r.version&&x.total===r.loss)
+  if(q && q.history[0]?.version===r.version && Number.isFinite(q.history[0].loss)){
+   ranked.push({...r,history:q.history,loss:q.history[0].loss,bonus:q.history[0].bonus})
+  }
+ }
+ ranked.sort((a,b)=>a.loss-b.loss)
+ const pending=ranked.length!==rows.length
+ const key=JSON.stringify([ranked,pending])
+ if(key!==qsoKey){
+  const list=el('qso-rows'),open=new Set(Array.from(list.querySelectorAll('details[open]'),d=>d.dataset.name))
+  list.replaceChildren()
+  if(!rows.length)list.append(node('p','Waiting for the first submission.'))
+  if(pending)list.append(node('p','Updating QSO scores…'))
+  ranked.forEach((r,i)=>{
+   const d=node('details',''),s=node('summary',''),name=node('strong',r.team+' · '+r.model+'  /  '+r.algorithm)
+   d.dataset.name=r.team+'/'+r.model;d.open=open.has(d.dataset.name);name.style.color=r.color
+   s.append(node('span',String(i+1).padStart(2,'0')),name,node('span','v'+r.version),node('b',score(r.loss)))
+   d.append(s,node('p','QSO NLL bonus '+score(r.bonus)+'\n'+r.history.map(v=>'v'+v.version+'     '+score(v.loss)).join('\n')))
+   list.append(d)
+  })
+  qsoKey=key
+ }
+ return !pending
+}
+async function loadQso(){
+ if(qsoLoading||drawQso()||Date.now()<qsoRetry)return
+ qsoLoading=true
+ try{
+  const url=source.replace('marrakesh.json','marrakesh-qso.json')
+  const res=await fetch(url+'?check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(7500)})
+  if(!res.ok)throw Error()
+  const data=await res.json()
+  if(data.event!=='Marrakesh'||data.sample!=='QSO'||!Array.isArray(data.rows))throw Error()
+  qsoData=data.rows
+  drawQso()
+ }catch{qsoRetry=Date.now()+10000}finally{qsoLoading=false}
+}
 if(classroom){
  el('classroom').hidden=false
  el('copy').onclick=async()=>{
