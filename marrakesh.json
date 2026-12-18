@@ -26,22 +26,6 @@
       "color": "#dd8bff"
     },
     {
-      "team": "ROMAN",
-      "model": "ROMAN a65",
-      "algorithm": "Neural network",
-      "bonus": 0.0350484,
-      "version": 1,
-      "loss": 0.44070896,
-      "history": [
-        {
-          "version": 1,
-          "loss": 0.44070896
-        }
-      ],
-      "unlocked": false,
-      "color": "#dd8bff"
-    },
-    {
       "team": "ZERO",
       "model": "MED 2",
       "algorithm": "Neural network",
