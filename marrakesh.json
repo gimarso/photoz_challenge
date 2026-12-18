@@ -68,6 +68,22 @@
       ],
       "unlocked": false,
       "color": "#ff637a"
+    },
+    {
+      "team": "TheBrightStars",
+      "model": "Boost3",
+      "algorithm": "Gradient boosting",
+      "bonus": 0.04173333,
+      "version": 1,
+      "loss": 0.63020664,
+      "history": [
+        {
+          "version": 1,
+          "loss": 0.63020664
+        }
+      ],
+      "unlocked": false,
+      "color": "#91a3ff"
     }
   ],
   "schema": 2,
